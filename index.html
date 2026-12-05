@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Disk Scheduling Simulator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>DS</span>
+            <h2>DiskSim</h2>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#simulator">Simulator</a>
+            <a href="#algorithms">Algorithms</a>
+            <a href="#results">Results</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Operating Systems</p>
+            <small>Disk Scheduling Lab</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Disk Scheduling Simulator</h1>
+                <p>Visualize and compare disk scheduling algorithms</p>
+            </div>
+
+            <div class="status">
+                <span></span> System Ready
+            </div>
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Algorithms</p>
+                <h2>06</h2>
+                <small>Available algorithms</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Disk Size</p>
+                <h2 id="diskSizeStat">200</h2>
+                <small>Disk cylinders</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Head Position</p>
+                <h2 id="headStat">53</h2>
+                <small>Initial position</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Requests</p>
+                <h2 id="requestStat">8</h2>
+                <small>Pending requests</small>
+            </div>
+
+        </section>
+
+
+        <!-- Algorithm Selection -->
+        <section class="panel" id="algorithms">
+
+            <h2>Choose Algorithm</h2>
+
+            <div class="algorithm-grid">
+
+                <button class="algorithm active"
+                        data-algo="FCFS">FCFS</button>
+
+                <button class="algorithm"
+                        data-algo="SSTF">SSTF</button>
+
+                <button class="algorithm"
+                        data-algo="SCAN">SCAN</button>
+
+                <button class="algorithm"
+                        data-algo="CSCAN">C-SCAN</button>
+
+                <button class="algorithm"
+                        data-algo="LOOK">LOOK</button>
+
+                <button class="algorithm"
+                        data-algo="CLOOK">C-LOOK</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Input Section -->
+        <section class="panel" id="simulator">
+
+            <h2>Simulation Configuration</h2>
+
+            <div class="input-grid">
+
+                <div>
+                    <label>Initial Head Position</label>
+                    <input type="number" id="head"
+                           value="53" min="0">
+                </div>
+
+                <div>
+                    <label>Disk Size</label>
+                    <input type="number" id="diskSize"
+                           value="200" min="1">
+                </div>
+
+                <div>
+                    <label>Request Queue</label>
+                    <input type="text" id="requests"
+                           value="98,183,37,122,14,124,65,67">
+                </div>
+
+                <div>
+                    <label>Initial Direction</label>
+                    <select id="direction">
+                        <option value="right">Right</option>
+                        <option value="left">Left</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="run-btn" id="runBtn">
+                Run Simulation
+            </button>
+
+        </section>
+
+
+        <!-- Results -->
+        
+<section class="panel" id="results">
+
+    <h2>Simulation Results</h2>
+
+    <div id="result">
+        <p>Run a simulation to see the results.</p>
+    </div>
+
+   
+</section>
+
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="js/algorithms.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
